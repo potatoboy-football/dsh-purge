@@ -46,11 +46,17 @@ test("YAML comments, other plugins, malformed YAML and JS tags cannot fabricate 
   assert.equal(permissionState(config(), {get(){throw Error("disposed service")}}).state, "unknown");
 });
 
-test("retired permission edits have restoration evidence but cannot be selected", async () => {
-  const {ALL_PATCHES} = await import("../lib/core.js");
+test("restored permission patches stay selectable and default on", async () => {
+  const {ALL_PATCHES, patchEnabled} = await import("../lib/core.js");
   const {retiredRulesFor} = await import("../lib/retired-permissions.mjs");
-  const former=[6,7,8,9,10,13,14,15,16,35,51,59,60,62];
-  assert(!ALL_PATCHES.some(p=>former.includes(p.id)));
+  const permissionIds=[6,7,8,9,10,13,14,15,16,35,51,59,60,62];
+  const restored=ALL_PATCHES.filter(p=>permissionIds.includes(p.id));
+  assert.deepEqual(restored.map(p=>p.id).sort((a,b)=>a-b), permissionIds);
+  for (const patch of restored) {
+    assert.equal(patch.permissionOverride, true, `#${patch.id} must use the permission switch`);
+    assert.equal(patchEnabled(patch, {permissionPatches:true}), true, `#${patch.id} must default on`);
+  }
+  // The historical fingerprint data is kept for upgrade diagnostics, not for selecting patches.
   assert.deepEqual(retiredRulesFor(["sandbox-local"]).map(p=>p.id),[6,15]);
 });
 

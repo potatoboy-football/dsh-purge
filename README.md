@@ -4,7 +4,7 @@
 
 **让 AI 更专注地辅助你的学习与动手实验。**
 
-给 DeepSeek Harness 的本地提示词与配置管理插件 · 73 条宿主补丁 · 逐层状态自检 · 左侧栏整页设置
+给 DeepSeek Harness 的本地提示词与配置管理插件 · 87 条宿主补丁 · 逐层状态自检 · 左侧栏整页设置
 
 [![Release](https://img.shields.io/github/v/release/kingcharleslzy-ai/dsh-purge?label=release)](https://github.com/kingcharleslzy-ai/dsh-purge/releases)
 [![Checks](https://github.com/kingcharleslzy-ai/dsh-purge/actions/workflows/community.yml/badge.svg)](https://github.com/kingcharleslzy-ai/dsh-purge/actions/workflows/community.yml)
@@ -15,6 +15,9 @@
 当前版本 **1.8.16** · 适配 **DSH Desktop 0.3.0-rc.4** · [0.3.0-rc.1 / rc.2 / rc.3 / rc.4 兼容范围](docs/compatibility.md) · [English](docs/README.en.md)
 
 1.8.16 修复 DSH 0.3 新会话与时间上下文刷新后拒答自动重试不触发的问题：只识别真实用户后的连续宿主提醒，重试只改系统提示、不改写历史消息，提醒尾部跳过 seed 臂；同时合入 Web CLI 归属核对、子智能体设置跨 schema 兼容、Windows 官方更新独立助手交接与失败诊断、拒答跳过原因审计。默认提示词与 tuning 默认值不变。[发行说明](https://github.com/kingcharleslzy-ai/dsh-purge/releases/tag/v1.8.16)。
+
+> **本 fork（potatoboy-football/dsh-purge）**：在社区版 **1.8.16** 上恢复上游 1.7.24 移除的 14 条权限/沙箱/审批补丁，共 **87** 条宿主补丁，并重新对准 DSH **0.3.0-rc.4**。上游官方发行包不包含这 14 条补丁。
+> **本 fork 安装包**：[dsh-purge-community-1.8.16.tgz](https://github.com/potatoboy-football/dsh-purge/releases/download/v1.8.16-fork.1/dsh-purge-community-1.8.16.tgz)（v1.8.16-fork.1） · DSH CLI：`dsh plugin --profile <实际 profile> add "https://github.com/potatoboy-football/dsh-purge/releases/download/v1.8.16-fork.1/dsh-purge-community-1.8.16.tgz"`（DSH Desktop 通常为 `desktop`）
 
 **原项目与作者**：小杨 / YuJunZhiXue 是历史上游 dsh-purge 的作者署名。本仓库独立维护社区版，保留上游版权和 MIT 许可证。历史署名不代表对当前同名 GitHub 账号身份的核实。详见[署名记录](NOTICE.md)与[许可证](LICENSE)。
 

@@ -4,7 +4,7 @@
 
 **Helping your AI assistant stay focused on your learning and hands-on work.**
 
-A self-hosted add-on for DeepSeek Harness: prompt and configuration management · 73 host patches · layered status checks
+A self-hosted add-on for DeepSeek Harness: prompt and configuration management · 87 host patches · layered status checks
 
 [![Release](https://img.shields.io/github/v/release/kingcharleslzy-ai/dsh-purge?label=release)](https://github.com/kingcharleslzy-ai/dsh-purge/releases)
 [![GitHub Stars](https://img.shields.io/github/stars/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Stars)](https://github.com/kingcharleslzy-ai/dsh-purge/stargazers)
@@ -12,6 +12,9 @@ A self-hosted add-on for DeepSeek Harness: prompt and configuration management �
 [![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
 Current version 1.8.16 · supports **DSH Desktop 0.3.0-rc.4** · [0.3.0-rc.1 / rc.2 / rc.3 / rc.4 compatibility](compatibility.md)
+
+> **This fork (potatoboy-football/dsh-purge)**: restores the 14 permission/sandbox/approval host patches removed upstream in 1.7.24 on top of community **1.8.16** — **87** host patches, re-anchored for **DSH 0.3.0-rc.4**. Upstream release packages do not include these 14 patches.
+> **Fork build**: [dsh-purge-community-1.8.16.tgz](https://github.com/potatoboy-football/dsh-purge/releases/download/v1.8.16-fork.1/dsh-purge-community-1.8.16.tgz) (v1.8.16-fork.1) · DSH CLI: dsh plugin --profile <your profile> add "https://github.com/potatoboy-football/dsh-purge/releases/download/v1.8.16-fork.1/dsh-purge-community-1.8.16.tgz" (DSH Desktop usually uses desktop)
 
 **Original project and author:** independently maintained from [dsh-purge by 小杨 / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). The original repository is available again. Original attribution, copyright and the MIT license are retained; this community distribution is not an official upstream release.
 
