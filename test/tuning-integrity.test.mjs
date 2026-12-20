@@ -84,8 +84,9 @@ test("linked tuning keeps the link, including when the target is missing", { ski
 test("refusal retry rescue is opt-in and invalid values fall back", t => {
   const { home, file } = fixture(t);
   assert.equal(readTuning(home).refusalRetryEffort, "");
-  for (const [saved, expected] of [["off", "off"], ["low", "low"], ["HIGH", "high"], ["", ""], ["invalid", ""], [42, ""]]) {
-    fs.writeFileSync(file, JSON.stringify({ refusalRetryEffort: saved }));
+  for (const [index, [saved, expected]] of [["off", "off"], ["low", "low"], ["HIGH", "high"], ["", ""], ["invalid", ""], [42, ""]].entries()) {
+    // Vary the file length so a fast Windows runner cannot land two writes in the same timestamp tick.
+    fs.writeFileSync(file, JSON.stringify({ refusalRetryEffort: saved, nonce: "x".repeat(index) }));
     assert.equal(readTuning(home).refusalRetryEffort, expected, String(saved));
   }
 });
